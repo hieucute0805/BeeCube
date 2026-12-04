@@ -36,4 +36,16 @@ CSV còn 3 dòng có `EMPTY_COMMAND_LABEL_FLAG` và không có mã IR; ứng d�
 CSV xác định protocol NEC và chuỗi mã hex, nhưng không mô tả rõ cách diễn giải thứ tự bit/byte. Code hiện phát 32 bit theo thứ tự LSB-first chuẩn NEC. Nếu remote thực tế không phản hồi, cần xác minh cách mã hex được đóng gói bởi phần mềm đã xuất CSV và kiểm tra tần số/định dạng repeat của remote gốc.
 
 `ConsumerIrManager` chỉ hoạt động trên thiết bị Android có phần cứng phát hồng ngoại và firmware hỗ trợ API này. Một số máy có IR blaster nhưng ROM không expose API; khi đó cần bridge/phần cứng IR ngoài và cách kết nối riêng.
-# BeeCube
+
+
+## Build APK không cần Android Studio (GitHub Actions)
+
+1. Tạo repository GitHub mới và upload toàn bộ nội dung project này lên repository.
+2. Mở tab **Actions** của repository.
+3. Chọn workflow **Build Beecube Remote APK**.
+4. Nhấn **Run workflow** (hoặc push code lên nhánh `main` để tự build).
+5. Khi workflow chạy xong, mở lần chạy thành công ở phần **Artifacts**.
+6. Tải artifact `BeecubeRemote-debug-apk.zip`, giải nén để lấy `app-debug.apk`.
+7. Chép APK sang điện thoại Android và cài đặt. Có thể cần cho phép cài ứng dụng từ nguồn này.
+
+Đây là APK debug để cài thử, chưa phải bản release đã ký để phát hành rộng rãi.
